@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+{% block body %}
+{% if session.logged_in %}
+  <div style="background-color: white; padding: 15px; border: 3px solid #ccc;">
+    <h2>Recortador de URLs</h2>
+    <form action="{{ url_for('gestionar_urls') }}" method="post" style="margin-bottom: 15px;">
+      <label>Código:</label>
+      <input type="text" name="codigo" placeholder="ej: UAH1" required size="10">
+      <label>URL destino:</label>
+      <input type="url" name="url" placeholder="https://www.uah.es" required size="25">
+      <input type="submit" value="Guardar URL">
+    </form>
+
+    <table border="1" cellpadding="5" style="width:100%; border-collapse: collapse; font-size: 0.9em;">
+      <tr>
+        <th>Código</th>
+        <th>Enlace corto</th>
+        <th>URL Destino</th>
+      </tr>
+      {% for cod, link in urls %}
+      <tr>
+        <td><strong>{{ cod }}</strong></td>
+        <td><a href="/URL/{{ cod }}" target="_blank">/URL/{{ cod }}</a></td>
+        <td>{{ link }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+{% endif %}
+{% endblock %}

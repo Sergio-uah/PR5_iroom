@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+{% block body %}
+{% if session.logged_in %}
+  <div style="background-color: white; padding: 15px; border: 3px solid #ccc;">
+    <h2>Histórico de Sensores</h2>
+    <form action="{{ url_for('historico') }}" method="get" style="margin-bottom: 12px;">
+      <label>Seleccionar sensor:</label>
+      <select name="sensor" onchange="this.form.submit()">
+        <option value="temperature" {% if sensor_sel == 'temperature' %}selected{% endif %}>Temperatura</option>
+        <option value="humidity" {% if sensor_sel == 'humidity' %}selected{% endif %}>Humedad</option>
+        <option value="light" {% if sensor_sel == 'light' %}selected{% endif %}>Luz</option>
+        <option value="sound" {% if sensor_sel == 'sound' %}selected{% endif %}>Sonido</option>
+        <option value="motion" {% if sensor_sel == 'motion' %}selected{% endif %}>Movimiento</option>
+      </select>
+    </form>
+
+    {% if stats and stats[0] is not none %}
+      <p><strong>Mínimo:</strong> {{ stats[0] }} | <strong>Máximo:</strong> {{ stats[1] }} | <strong>Media:</strong> {{ stats[2] }}</p>
+    {% endif %}
+
+    <table border="1" cellpadding="4" style="width:100%; border-collapse: collapse; font-size: 0.9em;">
+      <tr>
+        <th>Fecha y Hora</th>
+        <th>Valor</th>
+      </tr>
+      {% for fecha, val in registros %}
+      <tr>
+        <td>{{ fecha }}</td>
+        <td>{{ val }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+{% endif %}
+{% endblock %}
